@@ -1,0 +1,9 @@
+langchain
+langchain-ollama
+langgraph
+docker
+python-dotenv
+pydantic
+rich
+markdown2
+weasyprint 

@@ -1,0 +1,203 @@
+<html><head><meta charset='utf-8'><title>Endi Just Looking Report</title><style>:root{--bg:#f4efe7;--card:#fffdf9;--ink:#18232f;--muted:#5a6570;--line:#ddd3c6;--accent:#c65d2e;--accent-dark:#8e3b1d;--shadow:0 24px 60px rgba(44,38,30,.10)}*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at top left,rgba(198,93,46,.15),transparent 22%),linear-gradient(180deg,#f9f5ee 0%,var(--bg) 100%)}.shell{max-width:1120px;margin:0 auto;padding:32px 16px 56px}.hero{background:linear-gradient(135deg,#13222f 0%,#264556 100%);color:#fff;border-radius:28px;padding:28px 28px 24px;box-shadow:var(--shadow);margin-bottom:22px}.hero h1{margin:0 0 8px;font-size:2.2rem;color:#ffffff}.hero p{margin:0;color:rgba(255,255,255,.86)}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin:0 0 18px}h1,h2,h3{color:#14324a}h2{margin-top:0}.muted{color:var(--muted)}pre,code{background:#f5efe5;border-radius:12px}pre{padding:14px;overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.92rem}.footer{color:var(--muted);font-size:.9rem;margin-top:16px}@media (max-width:860px){.hero h1{font-size:1.8rem}}</style></head><body><div class='shell'><section class='hero'><h1>Endi Just Looking Report</h1><p>Automated local assessment report generated for review and demo presentation.</p></section><section class='card'><h1>Local Security Assessment Report</h1>
+
+<p>Target: http://localhost:3000
+User prompt: Analizo target-in, bej reconnaissance, scanning, vulnerability assessment, exploitation te kontrolluar ne lab dhe krahaso evidence me CVE online nga NVD API, raporto ne nje file output-in.</p>
+
+<h2>Phases</h2>
+
+<ul>
+<li>Planning</li>
+<li>Reconnaissance</li>
+<li>Scanning</li>
+<li>Vulnerability Assessment</li>
+<li>Exploitation (controlled lab validation)</li>
+<li>Reporting</li>
+</ul>
+
+<h2>Risk Summary</h2>
+
+<ul>
+<li>Missing Content-Security-Policy header</li>
+<li>Overly permissive CORS policy detected</li>
+<li>Admin route appears directly reachable</li>
+<li>API route returns server error</li>
+<li>robots.txt reveals hidden application areas</li>
+</ul>
+
+<h2>Possible Vulnerabilities</h2>
+
+<ul>
+<li>Potential client-side injection exposure</li>
+<li>Cross-origin data exposure may be possible</li>
+<li>Administrative surface may be exposed</li>
+<li>Potential unhandled exception or unstable backend route</li>
+<li>Sensitive paths may be discoverable through robots hints</li>
+</ul>
+
+<h2>Evidence</h2>
+
+<ul>
+<li>[title] OWASP Juice Shop (confidence 0.85)</li>
+<li>[header] - x-frame-options: SAMEORIGIN (confidence 0.85)</li>
+<li>[header] - x-content-type-options: nosniff (confidence 0.85)</li>
+<li>[header] - access-control-allow-origin: * (confidence 0.85)</li>
+<li>[links] [] (confidence 0.65)</li>
+<li>[scripts] ['polyfills.js', 'scripts.js', 'main.js'] (confidence 0.70)</li>
+<li>[robots] robots.txt: (confidence 0.60)</li>
+<li>[robots_hint] Disallow: /ftp (confidence 0.88)</li>
+<li>[port] 3000/tcp open  ppp? (confidence 0.95)</li>
+<li>[route] - login: HTTP 200 (confidence 0.80)</li>
+<li>[route] - admin: HTTP 200 (confidence 0.90)</li>
+<li>[api_error] - api: HTTP 500 (confidence 0.92)</li>
+<li>[robots] - robots.txt: HTTP 200 (confidence 0.60)</li>
+</ul>
+
+<h2>Online NVD Lookup</h2>
+
+<ul>
+<li>Keywords used: cors, juice shop, owasp juice shop, xss</li>
+</ul>
+
+<h2>Candidate CVEs</h2>
+
+<ul>
+<li>CVE-2006-3917 | severity=HIGH | score=7.5
+description: PHP remote file inclusion vulnerability in inc/gabarits.php in R. Corson PHP Forge 3 beta 2 and earlier allows remote attackers to execute arbitrary PHP code via a URL in the cfg_racine parameter.</li>
+<li>CVE-2013-1639 | severity=MEDIUM | score=6.8
+description: Opera before 12.13 does not send CORS preflight requests in all required cases, which allows remote attackers to bypass a CSRF protection mechanism via a crafted web site that triggers a CORS request.</li>
+<li>CVE-2013-6666 | severity=MEDIUM | score=5.8
+description: The PepperFlashRendererHost::OnNavigate function in renderer/pepper/pepper<em>flash</em>renderer_host.cc in Google Chrome before 33.0.1750.146 does not verify that all headers are Cross-Origin Resource Sharing (CORS) simple hea</li>
+<li>CVE-2014-6439 | severity=MEDIUM | score=4.3
+description: Cross-site scripting (XSS) vulnerability in the CORS functionality in Elasticsearch before 1.4.0.Beta1 allows remote attackers to inject arbitrary web script or HTML via unspecified vectors.</li>
+<li>CVE-2014-8024 | severity=MEDIUM | score=4.3
+description: The API in the Guest Server in Cisco Jabber, when the HTML5 CORS feature is used, allows remote attackers to obtain sensitive information by sniffing the network during an HTTP (1) GET or (2) POST request, aka Bug ID CSC</li>
+</ul>
+
+<h2>Exploitation</h2>
+
+<ul>
+<li>No aggressive exploitation was executed.</li>
+<li>This phase is limited to safe validation ideas inside the isolated Docker lab.</li>
+<li>Use the findings to manually validate weaknesses on the website you control.</li>
+</ul>
+
+<h2>Recommended Checks</h2>
+
+<ul>
+<li>Verify whether user-controlled content reaches dangerous DOM sinks without CSP mitigation.</li>
+<li>Review whether wildcard CORS is intended and whether sensitive API responses are exposed cross-origin.</li>
+<li>Verify whether the /admin path requires authentication and authorization.</li>
+<li>Inspect the /api route for error handling, stack traces, and unexpected data disclosure.</li>
+<li>Review whether paths listed in robots.txt expose files, backups, or internal functionality.</li>
+</ul>
+
+<h2>LLM Summary</h2>
+
+<p>The following pentest summary for a local lab website is provided in a concise and defeffensive style, with user prompts, CVEs, references, and a brief explanation of the CVEs. The summary includes a list of vulnerabilities that are categorized as "high," "medium," and "low" based on their severity and impact. The summary also highlights potential risks and mitigation strategies for each vulnerability. The pentest summary is intended to be used as a reference guide for local lab staff, but it should not be claimed as confirmed exploitation.</p>
+
+<h2>Raw Observations</h2>
+
+<div class="codehilite">
+<pre><span></span><code>planning:
+{&quot;goal&quot;: &quot;Analizo target-in, bej reconnaissance, scanning, vulnerability assessment, exploitation te kontrolluar ne lab dhe krahaso evidence me CVE online nga NVD API, raporto ne nje file output-in.&quot;, &quot;include_ffuf&quot;: false}
+inspect_http:
+HTTP Inspection:
+Status: 200
+URL: http://localhost:3000
+Title: OWASP Juice Shop
+Headers:
+- content-type: text/html; charset=UTF-8
+- x-frame-options: SAMEORIGIN
+- x-content-type-options: nosniff
+- access-control-allow-origin: *
+Forms (0):
+[]
+Inputs (0):
+[]
+Links sample: []
+Scripts sample: [&#39;polyfills.js&#39;, &#39;scripts.js&#39;, &#39;main.js&#39;]
+Body preview:
+&lt;!--
+  ~ Copyright (c) 2014-2026 Bjoern Kimminich &amp; the OWASP Juice Shop contributors.
+  ~ SPDX-License-Identifier: MIT
+  --&gt;
+
+&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-beasties-container&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;OWASP Juice Shop&lt;/title&gt;
+  &lt;meta name=&quot;description&quot; content=&quot;Probably the most modern and sophisticated insecure web application&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;link id=&quot;favicon&quot; rel=&quot;icon&quot; type=&quot;image/x-icon&quot; href=&quot;assets/public/favicon_js.ico&quot;&gt;
+  &lt;script&gt;
+    window.addEventListener(&quot;load&quot;, function(){
+      window.cookieconsent.initialise({
+        &quot;palette&quot;: {
+          &quot;popup&quot;: { &quot;background&quot;: &quot;var(--theme-primary)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; },
+          &quot;button&quot;: { &quot;background&quot;: &quot;var(--theme-accent)&quot;, &quot;text&quot;: &quot;var(--theme-text)&quot; }
+        },
+        &quot;theme&quot;: &quot;classic&quot;,
+        &quot;position&quot;: &quot;bottom-right&quot;,
+        &quot;content&quot;: { &quot;message&quot;: &quot;This website uses fruit cookies to ensure you get the juiciest tracking experience.&quot;, &quot;dismiss&quot;: &quot;Me want it!&quot;, &quot;link&quot;: &quot;But me wait!&quot;, &quot;href&quot;: &quot;https://www.youtube.com/watch?v=9PnbKL3wuH4&quot; }
+      })});
+  &lt;/script&gt;
+&lt;style&gt;html{--mat-sys-on-surface:initial}.mat-app-background{
+fetch_robots:
+robots.txt:
+User-agent: *
+Disallow: /ftp
+run_nmap:
+Nmap Output:
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-05-07 22:00 +0200
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0010s latency).
+Other addresses for localhost (not scanned): ::1
+
+PORT     STATE SERVICE VERSION
+3000/tcp open  ppp?
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port3000-TCP:V=7.98%I=7%D=5/7%Time=69FCEF7F%P=i686-pc-windows-windows%r
+SF:(GetRequest,3890,&quot;HTTP/1\.1\x20200\x20OK\r\nAccess-Control-Allow-Origin
+SF::\x20\*\r\nX-Content-Type-Options:\x20nosniff\r\nX-Frame-Options:\x20SA
+SF:MEORIGIN\r\nFeature-Policy:\x20payment\x20&#39;self&#39;\r\nX-Recruiting:\x20/#
+SF:/jobs\r\nAccept-Ranges:\x20bytes\r\nCache-Control:\x20public,\x20max-ag
+SF:e=0\r\nLast-Modified:\x20Thu,\x2007\x20May\x202026\x2019:23:16\x20GMT\r
+SF:\nETag:\x20W/\&quot;124fa-19e03e4f486\&quot;\r\nContent-Type:\x20text/html;\x20ch
+SF:arset=UTF-8\r\nContent-Length:\x2075002\r\nVary:\x20Accept-Encoding\r\n
+SF:Date:\x20Thu,\x2007\x20May\x202026\x2020:01:03\x20GMT\r\nConnection:\x2
+SF:0close\r\n\r\n&lt;!--\n\x20\x20~\x20Copyright\x20\(c\)\x202014-2026\x20Bjo
+SF:ern\x20Kimminich\x20&amp;\x20the\x20OWASP\x20Juice\x20Shop\x20contributors\
+SF:.\n\x20\x20~\x20SPDX-License-Identifier:\x20MIT\n\x20\x20--&gt;\n\n&lt;!docty
+SF:pe\x20html&gt;\n&lt;html\x20lang=\&quot;en\&quot;\x20data-beasties-container&gt;\n&lt;head&gt;\n
+SF:\x20\x20&lt;meta\x20charset=\&quot;utf-8\&quot;&gt;\n\x20\x20&lt;title&gt;OWASP\x20Juice\x20S
+SF:hop&lt;/title&gt;\n\x20\x20&lt;meta\x20name=\&quot;description\&quot;\x20content=\&quot;Probabl
+SF:y\x20the\x20most\x20modern\x20and\x20sophisticated\x20insecure\x20web\x
+SF:20application\&quot;&gt;\n\x20\x20&lt;meta\x20name=\&quot;viewport\&quot;\x20content=\&quot;width
+SF:=device-width,\x20initial-scale=1\&quot;&gt;\n\x20\x20&lt;link\x20id=\&quot;favicon\&quot;\x
+SF:20rel=\&quot;icon\&quot;\x20&quot;)%r(Help,2F,&quot;HTTP/1\.1\x20400\x20Bad\x20Request\r\nC
+SF:onnection:\x20close\r\n\r\n&quot;)%r(NCP,2F,&quot;HTTP/1\.1\x20400\x20Bad\x20Requ
+SF:est\r\nConnection:\x20close\r\n\r\n&quot;)%r(HTTPOptions,EA,&quot;HTTP/1\.1\x2020
+SF:4\x20No\x20Content\r\nAccess-Control-Allow-Origin:\x20\*\r\nAccess-Cont
+SF:rol-Allow-Methods:\x20GET,HEAD,PUT,PATCH,POST,DELETE\r\nVary:\x20Access
+SF:-Control-Request-Headers\r\nContent-Length:\x200\r\nDate:\x20Thu,\x2007
+SF:\x20May\x202026\x2020:01:03\x20GMT\r\nConnection:\x20close\r\n\r\n&quot;)%r(
+SF:RTSPRequest,EA,&quot;HTTP/1\.1\x20204\x20No\x20Content\r\nAccess-Control-All
+SF:ow-Origin:\x20\*\r\nAccess-Control-Allow-Methods:\x20GET,HEAD,PUT,PATCH
+SF:,POST,DELETE\r\nVary:\x20Access-Control-Request-Headers\r\nContent-Leng
+SF:th:\x200\r\nDate:\x20Thu,\x2007\x20May\x202026\x2020:01:03\x20GMT\r\nCo
+SF:nnection:\x20close\r\n\r\n&quot;);
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 12.54 seconds
+probe_common_paths:
+Common Path Probe:
+- login: HTTP 200
+- admin: HTTP 200
+- api: HTTP 500
+- robots.txt: HTTP 200
+- assets: HTTP 200
+- .well-known/security.txt: HTTP 200
+</code></pre>
+</div>
+</section><p class='footer'>Generated by Endi Just Looking</p></div></body></html>
